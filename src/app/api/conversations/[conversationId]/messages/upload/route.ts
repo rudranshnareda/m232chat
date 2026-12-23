@@ -50,6 +50,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   const replyToMessageId = (formData.get('replyToMessageId') as string | null) ?? null
 
   if (!file) return Response.json({ error: 'No file provided.' }, { status: 400 })
+  console.log('[upload] file.name:', file.name, '| file.type:', file.type, '| clientMessageType:', clientMessageType)
   if (file.size > MAX_SIZE) {
     return Response.json({ error: 'File too large (max 50 MB).' }, { status: 400 })
   }
@@ -80,6 +81,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   } else {
     mimeCategory = getMimeCategory(file.type, file.name)
   }
+  console.log('[upload] mimeCategory:', mimeCategory)
   const fileExt = file.name.split('.').pop() || 'bin'
   const timestamp = Date.now()
   const filename = `${conversationId}/${meId}/${timestamp}_${Math.random().toString(36).slice(2)}.${fileExt}`
